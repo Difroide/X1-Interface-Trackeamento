@@ -3,12 +3,13 @@ import { useSearchParams } from 'react-router-dom';
 import { DashboardLayout } from '@/components/DashboardLayout';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
 import { PasswordCard } from '@/components/settings/PasswordCard';
+import { NotificationsCard } from '@/components/settings/NotificationsCard';
 import { AppearanceCard } from '@/components/settings/AppearanceCard';
 import { UsersCard } from '@/components/settings/UsersCard';
 import { api } from '@/lib/api';
 
 // Endereço antigo (?tab=plan, ?tab=costs) cai em Conta por não estar nesta lista.
-const VALID_TABS = ['profile', 'appearance', 'users'] as const;
+const VALID_TABS = ['profile', 'notifications', 'appearance', 'users'] as const;
 const DEFAULT_TAB = 'profile';
 
 export default function Settings() {
@@ -47,12 +48,17 @@ export default function Settings() {
         <Tabs value={currentTab} onValueChange={handleTabChange} className="space-y-6">
           <TabsList>
             <TabsTrigger value="profile">Conta</TabsTrigger>
+            <TabsTrigger value="notifications">Notificações</TabsTrigger>
             <TabsTrigger value="appearance">Aparência</TabsTrigger>
             {isAdmin && <TabsTrigger value="users">Usuários</TabsTrigger>}
           </TabsList>
 
           <TabsContent value="profile">
             <PasswordCard />
+          </TabsContent>
+
+          <TabsContent value="notifications">
+            <NotificationsCard />
           </TabsContent>
 
           <TabsContent value="appearance">

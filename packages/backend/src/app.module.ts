@@ -14,6 +14,7 @@ import { TrackingModule } from './modules/tracking/tracking.module';
 import { MetaCapiModule } from './modules/meta-capi/meta-capi.module';
 import { DebugModule } from './modules/debug/debug.module';
 import { WhatsappModule } from './modules/whatsapp/whatsapp.module';
+import { PushModule } from './modules/push/push.module';
 
 const RATE_LIMIT_TTL_MS = 60_000;
 const RATE_LIMIT_MAX_REQUESTS = 60;
@@ -41,6 +42,7 @@ const RATE_LIMIT_MAX_REQUESTS = 60;
     MetaCapiModule,
     DebugModule,
     WhatsappModule,
+    PushModule,
   ],
   providers: [
     {

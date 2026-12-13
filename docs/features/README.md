@@ -63,5 +63,6 @@ Cada documento segue o [template padrao](TEMPLATE.md). Consulte o [glossario](GL
 | Doc | Descricao |
 |-----|-----------|
 | [Configuracoes](10-settings/settings.md) | Conta, aparencia, usuarios |
+| [PWA e Notificacoes Push](22-pwa-push/pwa-push.md) | App instalavel no celular e alertas de vendas aprovadas (Web Push) |
 | [Aparencia](11-appearance/README.md) | Tema claro/escuro |
 | [Logs no Discord](13-discord-logs/DISCORD_LOGS.md) | Avisos de venda e erro |
