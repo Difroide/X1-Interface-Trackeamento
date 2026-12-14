@@ -52,11 +52,21 @@ function colExpr(col: string): string {
   return expr;
 }
 
+function selectItem(raw: string): string {
+  const trimmed = raw.trim();
+  const aliasMatch = trimmed.match(/^([a-zA-Z_][a-zA-Z0-9_]*):(.+)$/);
+  if (aliasMatch) {
+    const [, alias, expr] = aliasMatch;
+    return `${colExpr(expr.trim())} AS "${alias}"`;
+  }
+  return colExpr(trimmed);
+}
+
 function selectList(cols: string): string {
   if (cols.trim() === '*') return '*';
   return cols
     .split(',')
-    .map((c) => colExpr(c.trim()))
+    .map(selectItem)
     .join(', ');
 }
 
@@ -384,7 +394,7 @@ export class PgClient {
       const call = names.map((n, i) => `"${n}" => $${i + 1}`).join(', ');
       const res = await this.pool.query(
         `SELECT * FROM public."${fn}"(${call})`,
-        names.map((n) => args[n]),
+        names.map((n) => (Array.isArray(args[n]) ? JSON.stringify(args[n]) : args[n])),
       );
       const scalar = res.fields.length === 1 && res.fields[0].name === fn;
       const data = scalar ? (res.rows.length ? res.rows[0][fn] : null) : res.rows;
