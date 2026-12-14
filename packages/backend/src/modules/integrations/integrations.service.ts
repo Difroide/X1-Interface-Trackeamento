@@ -1,6 +1,10 @@
 import { Injectable } from '@nestjs/common';
 import { SupabaseService } from '../../shared/services/supabase.service';
 
+function stripUndefined(obj: Record<string, any>): Record<string, any> {
+  return Object.fromEntries(Object.entries(obj).filter(([, v]) => v !== undefined));
+}
+
 /** Webhooks dos checkouts: o "client" do servidor que recebe as vendas. */
 @Injectable()
 export class IntegrationsService {
@@ -23,7 +27,8 @@ export class IntegrationsService {
   async saveCheckoutIntegration(userId: string, body: any) {
     const db = this.supabase.getClient();
     if (body.id) {
-      const { id, ...updates } = body;
+      const { id, ...raw } = body;
+      const updates = stripUndefined(raw);
       const { data, error } = await db
         .from('checkout_integrations')
         .update(updates)
@@ -35,9 +40,11 @@ export class IntegrationsService {
       return data;
     }
 
+    const { id: _ignored, ...raw } = body;
+    const payload = { ...stripUndefined(raw), user_id: userId };
     const { data, error } = await db
       .from('checkout_integrations')
-      .insert({ ...body, user_id: userId })
+      .insert(payload)
       .select()
       .single();
     if (error) throw error;
